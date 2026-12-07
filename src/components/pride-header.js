@@ -568,6 +568,8 @@ export class PrideHeader extends HTMLElement {
                   <li><a href="${base}/archive/affinity-proteomics" class="dropdown-item">Affinity proteomics</a></li>
                   <li><a href="${base}/archive/crosslinking" class="dropdown-item">Crosslinking</a></li>
                   <li><a href="${base}/archive/single-cell-proteomics" class="dropdown-item">Single-cell Proteomics</a></li>
+                  <li><a href="${base}/archive/benchmark-proteomics" class="dropdown-item">Benchmark datasets</a></li>
+                  <li><a href="${base}/collections" class="dropdown-item">All collections</a></li>
                   <li><a href="${base}/spectrumlibrary" class="dropdown-item">Spectral libraries</a></li>
                 </ul>
               </li>
