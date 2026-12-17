@@ -1,4 +1,4 @@
-<div style="font-family: Arial, sans-serif; max-width: 1300px; margin: auto; margin-bottom:-1px; display: flex; flex-direction: column; gap: 10px;">
+can you change the web <div style="font-family: Arial, sans-serif; max-width: 1300px; margin: auto; margin-bottom:-1px; display: flex; flex-direction: column; gap: 10px;">
 
 <!--
   <div style="background-color:#fff3cd; padding: 2px 12px; border-radius: 8px;">
@@ -20,7 +20,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#664d03" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top: 3px; flex-shrink: 0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       <div>
         <p style="font-size: 16px; font-weight: 600; color: #b48806; margin: 4px 0;">
-          <strong>Holiday notice: PRIDE will not be accepting new submissions after 18-December-2026.</strong>
+          <strong>Holiday notice: PRIDE will pause new submissions from 18 December 2026 and resume accepting them on 4 January 2027.</strong>
           Responses to support emails and helpdesk tickets will be delayed until the beginning of January 2027.
           Browsing public and private datasets won't be affected.
         </p>
