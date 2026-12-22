@@ -171,18 +171,117 @@ export const CHAT_CSS = `
 .popup-chat-body {
   flex: 1;
   min-height: 0;
+  position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   background: #f8fafc;
 }
 
+.chat-iframe-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef6f5 100%);
+}
+
+.chat-iframe-loader[hidden] {
+  display: none !important;
+}
+
+.chat-iframe-spinner {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid rgba(91, 192, 190, 0.22);
+  border-top-color: #3d9e9c;
+  animation: pride-chat-spin 0.75s linear infinite;
+}
+
+.chat-iframe-loader-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+  letter-spacing: -0.01em;
+}
+
+.chat-iframe-error {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  background: #f8fafc;
+}
+
+.chat-iframe-error[hidden] {
+  display: none !important;
+}
+
+.chat-iframe-error-text {
+  margin: 0;
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.chat-iframe-retry {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f766e;
+  background: #fff;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.chat-iframe-retry:hover {
+  background: #f0fdfa;
+  border-color: #5eead4;
+}
+
+.chat-iframe-retry:focus-visible {
+  outline: 3px solid #205493;
+  outline-offset: 2px;
+}
+
+@keyframes pride-chat-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .chat-iframe {
+  position: relative;
+  z-index: 1;
+  flex: 1;
   width: 100%;
-  height: 100%;
+  min-height: 0;
   border: none;
   display: block;
   background: #f8fafc;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.chat-iframe.is-loading {
+  opacity: 0;
+}
+
+.chat-iframe.is-ready {
+  opacity: 1;
 }
 
 @media (max-width: 480px) {

@@ -45,9 +45,10 @@ export class PrideChat extends HTMLElement {
     super()
     this.attachShadow({ mode: 'open' })
     this._isOpen = false
-    this._iframeLoaded = false
     this._iframeEl = null
     this._onMessage = this._onMessage.bind(this)
+    this._onIframeLoad = this._onIframeLoad.bind(this)
+    this._onIframeError = this._onIframeError.bind(this)
   }
 
   get type() {
@@ -115,6 +116,10 @@ export class PrideChat extends HTMLElement {
 
   disconnectedCallback() {
     window.removeEventListener('message', this._onMessage)
+    if (this._iframeEl) {
+      this._iframeEl.removeEventListener('load', this._onIframeLoad)
+      this._iframeEl.removeEventListener('error', this._onIframeError)
+    }
   }
 
   attributeChangedCallback(name, oldValue, newValue) {
@@ -123,21 +128,81 @@ export class PrideChat extends HTMLElement {
       this.isOpen = this.hasAttribute('open') && this.getAttribute('open') !== 'false'
     } else if (name === 'type' || name === 'src' || name === 'base-url') {
       if (this._iframeEl) {
+        this._beginIframeLoad()
         this._iframeEl.src = this.src
       }
     }
   }
 
+  _getLoaderEl() {
+    return this.shadowRoot?.querySelector('.chat-iframe-loader')
+  }
+
+  _beginIframeLoad() {
+    const loader = this._getLoaderEl()
+    const error = this.shadowRoot?.querySelector('.chat-iframe-error')
+    if (error) {
+      error.hidden = true
+    }
+    if (loader) {
+      loader.hidden = false
+      loader.setAttribute('aria-busy', 'true')
+    }
+    if (this._iframeEl) {
+      this._iframeEl.classList.remove('is-ready')
+      this._iframeEl.classList.add('is-loading')
+    }
+  }
+
+  _onIframeLoad() {
+    const loader = this._getLoaderEl()
+    if (loader) {
+      loader.hidden = true
+      loader.setAttribute('aria-busy', 'false')
+    }
+    if (this._iframeEl) {
+      this._iframeEl.classList.remove('is-loading')
+      this._iframeEl.classList.add('is-ready')
+    }
+  }
+
+  _onIframeError() {
+    const loader = this._getLoaderEl()
+    const error = this.shadowRoot?.querySelector('.chat-iframe-error')
+    if (loader) {
+      loader.hidden = true
+      loader.setAttribute('aria-busy', 'false')
+    }
+    if (error) {
+      error.hidden = false
+    }
+    if (this._iframeEl) {
+      this._iframeEl.classList.remove('is-loading', 'is-ready')
+    }
+  }
+
+  _retryIframeLoad() {
+    if (!this._iframeEl) return
+    this._beginIframeLoad()
+    const current = this._iframeEl.src
+    this._iframeEl.src = ''
+    this._iframeEl.src = current || this.src
+  }
+
   _ensureIframe() {
-    if (this._iframeLoaded) return
-    this._iframeLoaded = true
+    if (this._iframeEl) return
     const chatBody = this.shadowRoot.querySelector('.popup-chat-body')
     if (!chatBody) return
+
+    this._beginIframeLoad()
+
     const iframe = document.createElement('iframe')
-    iframe.className = 'chat-iframe'
+    iframe.className = 'chat-iframe is-loading'
     iframe.src = this.src
     iframe.setAttribute('title', 'PRIDE Assistant Chatbot')
     iframe.setAttribute('allow', 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture')
+    iframe.addEventListener('load', this._onIframeLoad)
+    iframe.addEventListener('error', this._onIframeError)
     chatBody.appendChild(iframe)
     this._iframeEl = iframe
   }
@@ -241,7 +306,16 @@ export class PrideChat extends HTMLElement {
             </div>
             <span class="popup-chat-badge">Beta</span>
           </div>
-          <div class="popup-chat-body"></div>
+          <div class="popup-chat-body">
+            <div class="chat-iframe-loader" aria-live="polite" aria-busy="false">
+              <div class="chat-iframe-spinner" aria-hidden="true"></div>
+              <span class="chat-iframe-loader-text">Loading assistant…</span>
+            </div>
+            <div class="chat-iframe-error" hidden>
+              <p class="chat-iframe-error-text">Couldn't load the assistant.</p>
+              <button type="button" class="chat-iframe-retry">Try again</button>
+            </div>
+          </div>
         </div>
       </div>
     `
@@ -252,6 +326,19 @@ export class PrideChat extends HTMLElement {
         e.preventDefault()
         this.toggle()
       })
+    }
+
+    const retryBtn = this.shadowRoot.querySelector('.chat-iframe-retry')
+    if (retryBtn) {
+      retryBtn.addEventListener('click', (e) => {
+        e.preventDefault()
+        this._retryIframeLoad()
+      })
+    }
+
+    const loader = this._getLoaderEl()
+    if (loader) {
+      loader.hidden = true
     }
 
     if (this._isOpen) {
