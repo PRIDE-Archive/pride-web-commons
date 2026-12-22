@@ -231,6 +231,16 @@ export class PrideChat extends HTMLElement {
           </span>
         </button>
         <div class="popup-chat ${this._isOpen ? 'is-open' : ''}" role="dialog" aria-label="PRIDE Assistant">
+          <div class="popup-chat-toolbar">
+            <div class="popup-chat-toolbar-icon" aria-hidden="true">
+              ${CHAT_ICON_SVG}
+            </div>
+            <div class="popup-chat-toolbar-text">
+              <span class="popup-chat-title">PRIDE Assistant</span>
+              <span class="popup-chat-subtitle">Documentation &amp; archive help</span>
+            </div>
+            <span class="popup-chat-badge">Beta</span>
+          </div>
           <div class="popup-chat-body"></div>
         </div>
       </div>
